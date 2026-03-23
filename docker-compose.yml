@@ -1,0 +1,26 @@
+services:
+  sam-adapter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: webknossos-sam-adapter:local
+    ports:
+      - "127.0.0.1:8080:8080"
+    gpus: all
+    environment:
+      SAM_ADAPTER_INFERENCE_MODE: ${SAM_ADAPTER_INFERENCE_MODE:-sam2}
+      SAM_ADAPTER_ALLOW_FALLBACK: ${SAM_ADAPTER_ALLOW_FALLBACK:-true}
+      SAM2_CHECKPOINT: ${SAM2_CHECKPOINT:-/models/sam2_hiera_base_plus.pt}
+      SAM2_MODEL_CONFIG: ${SAM2_MODEL_CONFIG:-configs/sam2.1/sam2.1_hiera_b+.yaml}
+      SAM2_DEVICE: ${SAM2_DEVICE:-cuda}
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    volumes:
+      - ./models:/models:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

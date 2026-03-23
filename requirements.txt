@@ -1,0 +1,5 @@
+Flask==3.1.0
+gunicorn==23.0.0
+numpy==2.2.4
+torch==2.5.1
+git+https://github.com/facebookresearch/sam2.git
